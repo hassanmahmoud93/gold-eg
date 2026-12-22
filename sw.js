@@ -1,6 +1,6 @@
 /* خدمة العمل بدون اتصال */
-var SHELL_CACHE = 'gold-eg-shell-v3';
-var API_CACHE = 'gold-eg-api-v3';
+var SHELL_CACHE = 'gold-eg-shell-v4';
+var API_CACHE = 'gold-eg-api-v4';
 
 var SHELL = [
   './',
