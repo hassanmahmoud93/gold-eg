@@ -169,3 +169,6 @@ h1{font-size:19px;line-height:1.25;margin:0;font-weight:800;letter-spacing:-.2px
   .card h3{font-size:12.5px}
   .card .val{font-size:15px}
 }
+
+.cta-note{text-align:center;font-size:12.5px;color:#8e97a8;margin:10px 0 0}
+.cta-note a{color:var(--gold-hi);text-decoration:none;font-weight:700;border-bottom:1px dotted rgba(233,196,106,.45)}
