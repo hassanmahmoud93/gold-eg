@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أسعار الذهب والدولار في مصر</title>
+<meta name="description" content="سعر جرام الذهب عيار 24 و21 و18 والجنيه الذهب، وسعر الدولار مقابل الجنيه المصري، ويتحدّث تلقائيًا.">
+<meta name="theme-color" content="#0a0c11">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="الدهب والدولار">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="head">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="34" height="34" role="img">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffe9a3"/>
+              <stop offset=".45" stop-color="#e7be55"/>
+              <stop offset="1" stop-color="#a97c1d"/>
+            </linearGradient>
+          </defs>
+          <path d="M6 20.5 10 11h12l4 9.5z" fill="url(#g)"/>
+          <path d="M10 11h12l-1.6 3.6H11.6z" fill="#fff3c9" opacity=".55"/>
+          <path d="M4.5 22.5h23v4.2h-23z" fill="url(#g)" opacity=".9"/>
+        </svg>
+      </span>
+      <div class="brand-txt">
+        <h1>أسعار الذهب والدولار</h1>
+        <p class="sub">مصر · أسعار السوق المحلي</p>
+      </div>
+    </div>
+
+    <button id="refresh" class="refresh" type="button" aria-label="تحديث الأسعار">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>
+      <span>تحديث</span>
+    </button>
+  </header>
+
+  <div id="offline" class="offline" hidden>
+    <span class="dot-off"></span>
+    <span id="offline-txt">مفيش نت — دي آخر أسعار محفوظة على الجهاز.</span>
+  </div>
+
+  <div class="updated">
+    <span id="live-dot" class="dot-on"></span>
+    <span id="updated-txt">جارٍ تحديث الأسعار…</span>
+  </div>
+
+  <main>
+
+    <!-- العيار المرجعي -->
+    <section class="hero" aria-labelledby="h21">
+      <div class="hero-top">
+        <h2 id="h21">جرام الذهب <span class="karat">عيار 21</span></h2>
+        <span id="change" class="change" hidden></span>
+      </div>
+
+      <div class="hero-main">
+        <div class="big">
+          <span id="k21-buy" class="big-num">—</span>
+          <span class="big-unit">جنيه / جرام</span>
+        </div>
+        <div class="big-note">السعر اللي بتدفعه للمحل</div>
+      </div>
+
+      <div class="split">
+        <div class="split-item">
+          <span class="lbl">بتشتري</span>
+          <span id="k21-buy2" class="val">—</span>
+        </div>
+        <div class="split-sep"></div>
+        <div class="split-item">
+          <span class="lbl">بتبيع</span>
+          <span id="k21-sell" class="val">—</span>
+        </div>
+      </div>
+
+      <div class="session">
+        <span>افتتاح <b id="k21-open">—</b></span>
+        <span>أعلى <b id="k21-high">—</b></span>
+        <span>أقل <b id="k21-low">—</b></span>
+      </div>
+    </section>
+
+    <!-- باقي الأعيرة -->
+    <section class="grid" aria-label="أسعار الأعيرة">
+      <article class="card">
+        <h3>عيار 24</h3>
+        <div class="row"><span class="lbl">بتشتري</span><span id="k24-buy" class="val">—</span></div>
+        <div class="row"><span class="lbl">بتبيع</span><span id="k24-sell" class="val dim">—</span></div>
+      </article>
+      <article class="card">
+        <h3>عيار 22</h3>
+        <div class="row"><span class="lbl">بتشتري</span><span id="k22-buy" class="val">—</span></div>
+        <div class="row"><span class="lbl">بتبيع</span><span id="k22-sell" class="val dim">—</span></div>
+      </article>
+      <article class="card">
+        <h3>عيار 18</h3>
+        <div class="row"><span class="lbl">بتشتري</span><span id="k18-buy" class="val">—</span></div>
+        <div class="row"><span class="lbl">بتبيع</span><span id="k18-sell" class="val dim">—</span></div>
+      </article>
+      <article class="card">
+        <h3>عيار 14</h3>
+        <div class="row"><span class="lbl">بتشتري</span><span id="k14-buy" class="val">—</span></div>
+        <div class="row"><span class="lbl">بتبيع</span><span id="k14-sell" class="val dim">—</span></div>
+      </article>
+    </section>
+
+    <!-- الجنيه الذهب -->
+    <section class="card wide">
+      <div class="card-head">
+        <h3>الجنيه الذهب</h3>
+        <span class="tag">8 جرام عيار 21</span>
+      </div>
+      <div class="two">
+        <div>
+          <span class="lbl">بتشتري</span>
+          <span id="pound-buy" class="mid-num">—</span>
+        </div>
+        <div>
+          <span class="lbl">بتبيع</span>
+          <span id="pound-sell" class="mid-num dim">—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- الدولار -->
+    <section class="card wide usd">
+      <div class="card-head">
+        <h3>الدولار الأمريكي</h3>
+        <span class="tag">مقابل الجنيه المصري</span>
+      </div>
+      <div class="two">
+        <div>
+          <span class="lbl">بتشتري الدولار</span>
+          <span id="usd-buy" class="mid-num">—</span>
+          <span id="usd-buy-src" class="src">—</span>
+        </div>
+        <div>
+          <span class="lbl">بتبيع الدولار</span>
+          <span id="usd-sell" class="mid-num dim">—</span>
+          <span id="usd-sell-src" class="src">—</span>
+        </div>
+      </div>
+      <div class="usd-note">
+        <span>متوسط السوق: <b id="usd-bench">—</b></span>
+        <span id="usd-date" class="dim"></span>
+      </div>
+    </section>
+
+    <p class="note">
+      الأسعار استرشادية لسوق الصاغة والبنوك في مصر، ومش سعر نهائي عند تاجر بعينه.
+      أكّد السعر قبل أي بيع أو شراء، والأرقام دي مش نصيحة استثمارية.
+    </p>
+
+    <a class="cta" id="wa" href="https://wa.me/201004449616?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%AC%D8%A7%D9%8A+%D9%85%D9%86+%D8%AA%D8%B7%D8%A8%D9%8A%D9%82+%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1+%D8%A7%D9%84%D8%B0%D9%87%D8%A8+%D9%88%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-1.9-1.2 7.2 7.2 0 0 1-1.3-1.7c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3.2-.5s0-.3 0-.5l-.7-1.6c-.2-.4-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-1 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4 5.4 5.4 0 0 0 3.3.6 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3z"/></svg>
+      <span>عايز تطبيق أو خدمة زي دي لشركتك؟ كلّمني على واتساب</span>
+    </a>
+
+    <button id="install" class="install" type="button" hidden>ثبّت التطبيق على الشاشة</button>
+
+  </main>
+
+  <footer class="foot">
+    <p>
+      الأسعار من <a href="https://gramaty.app/prices" target="_blank" rel="noopener">جراماتي</a>
+      (سوق الذهب المصري) و
+      <a href="https://getdaleelak.com" target="_blank" rel="noopener">دليلّك</a>
+      (أسعار العملات).
+    </p>
+    <p class="dim" id="foot-time">—</p>
+  </footer>
+
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
